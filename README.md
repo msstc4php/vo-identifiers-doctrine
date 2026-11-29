@@ -21,21 +21,8 @@ marked `@internal`.
 
 ## Install
 
-Register the GitHub repositories:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base-doctrine" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-gs1" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-identifiers" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-identifiers-doctrine" }
-    ],
-    "require": {
-        "msstc4php/vo-identifiers-doctrine": "^1.0"
-    }
-}
+```bash
+composer require msstc4php/vo-identifiers-doctrine:^1.0
 ```
 
 Runtime requirements: PHP >= 8.4, `msstc4php/vo-identifiers ^1.0`, `msstc4php/vo-base-doctrine ^1.3`; `doctrine/dbal` (ORM) or
