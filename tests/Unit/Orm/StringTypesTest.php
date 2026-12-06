@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\Identifiers\Doctrine\Tests\Unit\Orm;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
 use InvalidArgumentException;
 use MSSTC4PHP\ValueObject\Contract\StringConvertible;
@@ -48,6 +48,7 @@ use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Orm\UnNumberType;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Orm\VinType;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Orm\WmiType;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Tests\Support\Sqlite;
 use MSSTC4PHP\ValueObject\Identifiers\Publication\Isbn;
 use MSSTC4PHP\ValueObject\Identifiers\Transport\Mmsi;
 use Override;
@@ -101,13 +102,13 @@ final class StringTypesTest extends TestCase
 {
     private const string BAD_STORED_PART = 'zz9qq';
 
-    private SQLitePlatform $platform;
+    private AbstractPlatform $platform;
 
     #[Override]
     protected function setUp(): void
     {
         TypeRegistrar::registerAll();
-        $this->platform = new SQLitePlatform();
+        $this->platform = Sqlite::platform();
     }
 
     #[DataProviderExternal(Samples::class, 'strings')]
